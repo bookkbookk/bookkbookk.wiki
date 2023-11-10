@@ -11,8 +11,10 @@
 ## 2. 사용 기술 및 선정 이유
 - TypeScript: `^5.2.2`
 - React: `^18.2.0`
-- Vite, React-Router
-- tanstack/react-query, Jotai
+- React-Router: `^6.17.0`
+- tanstack/react-query: `^5.0.5`
+- Vite
+- Jotai
 - Material UI, Emotion
 - msw, axios
 
