@@ -13,8 +13,8 @@
 - React: `^18.2.0`
 - React-Router: `^6.17.0`
 - tanstack/react-query: `^5.0.5`
-- Vite
-- Jotai
+- Vite: `^4.5.0`
+- Jotai: `^2.5.0`
 - Material UI, Emotion
 - msw, axios
 
