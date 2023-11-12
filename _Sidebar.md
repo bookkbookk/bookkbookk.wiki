@@ -1,6 +1,6 @@
 # 기획/디자인
 - [기획 배경 및 의도]()
-- [기획/디자인 Figma]()
+- [기획/디자인 Figma](https://github.com/bookkbookk/bookkbookk/wiki/%EA%B8%B0%ED%9A%8D-%EB%B0%8F-%EB%94%94%EC%9E%90%EC%9D%B8)
 
 # Frontend
 - [기술 스택 및 선정 이유]()
