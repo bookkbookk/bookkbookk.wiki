@@ -1,7 +1,7 @@
 # 그라운드 룰
 - [그라운드 룰](https://github.com/bookkbookk/bookkbookk/wiki/%EA%B7%B8%EB%9D%BC%EC%9A%B4%EB%93%9C-%EB%A3%B0)
 - [데일리 스크럼](https://bookbookk.notion.site/4740aa36f766497283ce8979348e29c7)
-- [스프린트 계획](https://github.com/bookkbookk/bookkbookk/milestones)
+- [주차별 마일스톤](https://github.com/bookkbookk/bookkbookk/milestones)
 
 # FrontEnd
 - [기술 스택 및 선정 이유](https://github.com/bookkbookk/bookkbookk/wiki/%5BFE%5D-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D-%EB%B0%8F-%EC%84%A0%EC%A0%95-%EC%9D%B4%EC%9C%A0)
