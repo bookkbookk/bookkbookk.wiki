@@ -4,13 +4,17 @@
 - 배포: https://bookkbookk.site
 - 기간: 2023.10. - (진행중)
 - 참여 인원: FE 1명 / BE 2명 
-	- BE 팀원 1명 건강 상의 이유로 작업 중단, 이후 재개 예정
+	- BE 팀원 1명 건강 상의 이유로 작업 중단, 이후 건강 회복 시 재개 예정
+
+<br />
 
 ## 2. 팀 문서
 
 > [팀 북크북크 Notion 바로가기](https://bookbookk.notion.site/main-b4e49da07369408db11ebe0ed2a7a54c?pvs=4)
 
 > [포스트맨 API 명세서 문서 바로가기](https://documenter.getpostman.com/view/30520569/2s9YXk3gF9)
+
+<br />
 
 ## 3. 북크북크를 만들고 있는 사람들
 
