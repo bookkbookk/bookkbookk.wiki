@@ -8,6 +8,6 @@
 
 ## 2. 북크북크를 만들고 있는 사람들
 
-|                              [조이Zoey(FE)](https://github.com/youzysu)                              |                                [나그(BE)](https://github.com/nag0124)                                |                                 [감귤(BE)](https://github.com/swinb) - 작업 중단                                 |
+|                              [조이Zoey(FE)](https://github.com/youzysu)                              |                                [나그(BE)](https://github.com/nag0124)                                |                                 [감귤(BE)](https://github.com/swinb) - 작업 일시 중단                                 |
 | :--------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------: |
 | <img src="https://avatars.githubusercontent.com/u/111998760?v=4" width=100 height=100 alt="avatar"/> | <img src="https://avatars.githubusercontent.com/u/115922748?v=4" width=100 height=100 alt="avatar"/> | <img src="https://avatars.githubusercontent.com/u/103398897?v=4" width=100 height=100 alt="avatar"/> |
