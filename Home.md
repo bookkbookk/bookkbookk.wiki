@@ -11,7 +11,7 @@
 ## 2. 팀 문서
 
 1. [팀 북크북크 Notion 바로가기](https://bookbookk.notion.site/main-b4e49da07369408db11ebe0ed2a7a54c?pvs=4)
-1. [포스트맨 API 명세서 문서 바로가기](https://documenter.getpostman.com/view/30520569/2s9YXk3gF9)
+1. [포스트맨 API 명세서 바로가기](https://documenter.getpostman.com/view/30520569/2s9YXk3gF9)
 
 <br />
 
