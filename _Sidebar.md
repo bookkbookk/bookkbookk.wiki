@@ -3,7 +3,7 @@
 - [기획/디자인 Figma](https://github.com/bookkbookk/bookkbookk/wiki/%EA%B8%B0%ED%9A%8D-%EB%B0%8F-%EB%94%94%EC%9E%90%EC%9D%B8)
 
 # API DOCS
-- <a href="https://documenter.getpostman.com/view/30520569/2s9YXk3gF9" target="_blank" rel="noopener">포스트맨 API 명세서</a>
+- [포스트맨 API 명세서](https://documenter.getpostman.com/view/30520569/2s9YXk3gF9)
 
 # FrontEnd
 - [기술 스택 및 선정 이유](https://github.com/bookkbookk/bookkbookk/wiki/%5BFE%5D-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D-%EB%B0%8F-%EC%84%A0%EC%A0%95-%EC%9D%B4%EC%9C%A0)
