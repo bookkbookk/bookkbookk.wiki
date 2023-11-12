@@ -5,6 +5,9 @@
 # API DOCS
 - [포스트맨 API 명세서](https://documenter.getpostman.com/view/30520569/2s9YXk3gF9)
 
+# Database
+- [ERD]()
+
 # FrontEnd
 - [기술 스택 및 선정 이유](https://github.com/bookkbookk/bookkbookk/wiki/%5BFE%5D-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D-%EB%B0%8F-%EC%84%A0%EC%A0%95-%EC%9D%B4%EC%9C%A0)
 
