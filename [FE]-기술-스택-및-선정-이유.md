@@ -38,7 +38,7 @@ Esbuild를 사용한 사전 번들링 기능을 통해 기존 번들러들의 �
 - 참고자료: [React dev: What are good alternatives to data fetching in Effects?](https://react.dev/reference/react/useEffect#what-are-good-alternatives-to-data-fetching-in-effects)
 
 ### 📌 `React-Query` 선정 이유
-- 다양한 기능을 제공하고, 생태계가 잘 구축되어 있고 유지보수와 논의가 활발하게 이루어지고 있어 선정했습니다.
+- 위의 필요를 모두 충족해줄 수 있고, 생태계가 잘 구축되어 있고 유지보수와 논의가 활발하게 이루어지고 있어 선정했습니다.
 - 각 요청에 대해 커스텀하게 option을 설정할 수 있고, 데이터 요청 이후 후속 처리를 간결하게 할 수 있습니다.
 
 ## msw
