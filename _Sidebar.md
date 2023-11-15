@@ -13,6 +13,7 @@
 - [📌 비즈니스 로직과 분리하여 관심사에 따라 Custom Hook 구현하기]()
 - [📌 보안 강화를 위한 토큰 관리 방식 개선]()
 - [📌 Suspense와 ErrorBoundary를 적용하여 선언적으로 에러 처리하기]()
+- [📌 Google OAuth 회원가입/로그인 기능]()
 
 # BackEnd
 
