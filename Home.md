@@ -11,3 +11,5 @@
 |                              [조이Zoey(FE)](https://github.com/youzysu)                              |                                [나그(BE)](https://github.com/nag0124)                                |                                 [감귤(BE)](https://github.com/swinb) - 작업 일시 중단                                 |
 | :--------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------: |
 | <img src="https://avatars.githubusercontent.com/u/111998760?v=4" width=100 height=100 alt="avatar"/> | <img src="https://avatars.githubusercontent.com/u/115922748?v=4" width=100 height=100 alt="avatar"/> | <img src="https://avatars.githubusercontent.com/u/103398897?v=4" width=100 height=100 alt="avatar"/> |
+|역할|역할|역할|
+|기획, 디자인, 프론트엔드 전체 개발 담당|백엔드 전체 담당| |
