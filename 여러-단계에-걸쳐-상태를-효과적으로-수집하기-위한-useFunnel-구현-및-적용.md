@@ -1,29 +1,71 @@
 ## 문제 상황
-1. 프로젝트 여러 곳에서 반복적으로 유저에게 많은 정보를 입력 받아야 하는 (비슷한 로직이 반복됨)
-	- 1. 새로운 책 추가: 새로운 책을 추가 시 유저에게  유저는 1. 추가할 책 2. 책을 함께 읽는 북클럽 3. 유저가 입력해야 하는 정보가 많음
-	- 새로운 북클럽 생성 시 북클럽 이름, 프로필, 북클럽에 초대할 멤버 이메일 목록을 입력받음
-2. 유저의 피로감을 감소시킬 수 있는 UI 구조와 유지보수하기 쉬운 구조 설계 고민
-	- 단계를 나눠서 정보를 입력받고 다음 단계로 이동하는 UI
-	- 단계를 이동하는 흐름과 유저가 입력한 상태를 응집하여 관리하는 방법 고민
+1. 프로젝트 여러 곳에서 반복적으로 유저에게 많은 정보를 입력 받아야 하는 비슷한 경우가 반복적으로 발생 (새로운 책 추가, 새로운 북클럽 생성, 북클럽 모임 생성 등)
+2. 정보 입력 시 유저의 피로감을 감소시킬 수 있는 UI 구조와 유지보수하기 쉬운 구조 설계 고민
+	- 한번에 모든 정보를 입력받지 않고 여러 단계를 나눠서 단계 별로 일부 정보를 입력받고 다음 단계로 이동하는 UX/UI 방식을 고려 
+	- 단계를 이동하는 흐름과 유저가 입력한 상태에 대한 관심사를 응집하여 관리할 수 있는 방법을 고민
 
 ## 해결 과정
-- 매주 진행하는 리액트 아티클 리뷰 스터디에서 이러한 문제를 해결한 방법을 소개하는 토스 아티클을 선정하여 발표를 진행
-- 아티클 내용을 기반으로 현재 프로젝트에 적용할 수 있도록 hook을 직접 구현하여 프로젝트 전반에 적용
+- 매주 진행하는 기술학습 스터디에서 리액트 아티클 리뷰를 주제로 이러한 문제를 해결한 방법을 소개하는 토스 SLASH 유튜브 채널의 <퍼널: 쏟아지는 페이지 한 방에 관리하기>를 선정하여 발표를 진행 [(🔗 블로그 Link)](https://zoey-dev-log.vercel.app/devlog/react-useFunnel-hook)
+- 아티클 내용을 기반으로 현재 프로젝트에 적합하게 custom hook을 직접 구현하여 프로젝트 전반에 적용
+
+### 핵심 내용
+- 
 
 ### 핵심 트러블 슈팅
-- 토스 라이브러리에서 제공하는 useFunnel은 NextJS 환경 기반으로 구현
-- URL path를 변경하여 현재 step을 변경하는 방식
-- (초기) 영상에서 소개한대로 react-router에서 제공하는 useParams로 URL 파라미터를 변경하는 방식으로 접근 
-	- 프로젝트에 적용 시 path가 변경되면 전체 App이 모두 렌더링 되어 Root loader가 실행되는 문제 발생
-- 각 단계를 페이지로 구분하는 토스 방식과 달리 현재 프로젝트에서는 페이지의 일부에만 적용해도 되는 상황이었음
-- URL path가 아닌 state로 step에 따라 렌더링
-- + 현재 반환해야 하는 FunnelComponent의 useMemo 의존성 배열에 step 추가한 내용
-- 느낀점: react-router의 내부 구현을 정확히 몰라서
+- 실제 토스 slash 라이브러리에서 제공하는 useFunnel은 NextJS 환경 기반으로 URL path를 변경하여 현재 step을 변경하여 페이지 전체가 라우팅되는 방식
+
+#### 초기 구현
+- 위의 방식과 동일하게 URL Query Parameter로 현재 단계를 변경하도록 react-router에서 제공하는 useParams를 활용하여 구현 
+- 그러나 URL path가 변경되면 전체 페이지가 다시 렌더링 되어 Root 컴포넌트의 loader로 등록해둔 토큰 재발급이 매번 요청됨
+
+#### 재구현
+- 현재 프로젝트에서는 각 단계마다 전체 페이지가 이동하는 것이 아니라 페이지의 일부만 단계에 따라 렌더링하면 되는 상황이므로 URL path가 아닌 hook 내부에서 state로 step 상태 관리하도록 변경
+- step이 변경되었을 때 이에 맞는 Step 컴포넌트를 렌더링하기 위해 useMemo의 dependencies에 `step` 추가
 
 ## 문제 해결
-- 더 높은 수준의 추상화를 통해 재사용성 향상 > hook 코드 링크
-- 관심사에 따라 응집도를 향상시켜 코드의 가독성 향상 > hook 사용하는 컴포넌트 링크
+- 더 높은 수준의 추상화를 통해 재사용성 향상
+  - [🔗 useFunnel hook code](https://github.com/bookkbookk/bookkbookk/blob/main/fe/src/hooks/useFunnel/useFunnel.tsx)
+  - [🔗 Funnel, Step 컴포넌트 code](https://github.com/bookkbookk/bookkbookk/blob/main/fe/src/hooks/useFunnel/Funnel.tsx)
 
-## 참고 링크
-- 관련 PR
-- 블로그 링크
+- '상태를 수집하는 단계 구성'이라는 관심사에 따라 응집도를 향상시켜 코드의 가독성 향상
+  
+<details>
+<summary>📌 사용 예시</summary>
+
+```ts
+
+export default function NewBookClubFunnel() {
+  const { profile, member, congratulation } = NEW_BOOK_CLUB_FUNNEL;
+  const funnelSteps = [profile, member, congratulation] as const;
+  const navigate = useNavigate();
+
+  const [Funnel, activeStepIndex, setStep] = useFunnel(funnelSteps, {
+    initialStep: profile,
+  });
+
+  return (
+    <BoxContent sx={{ position: "relative" }}>
+      <Stepper activeStep={activeStepIndex} funnel={funnelSteps} />
+      <Funnel>
+        <Funnel.Step name={profile}>
+          <BookClubProfile
+            onPrev={() => navigate(-1)}
+            onNext={() => setStep(member)}
+          />
+        </Funnel.Step>
+        <Funnel.Step name={member}>
+          <BookClubMember
+            onPrev={() => setStep(profile)}
+            onNext={() => setStep(congratulation)}
+          />
+        </Funnel.Step>
+        <Funnel.Step name={congratulation}>
+          <BookClubCongratulation />
+        </Funnel.Step>
+      </Funnel>
+    </BoxContent>
+  );
+}
+```
+	
+</details>
