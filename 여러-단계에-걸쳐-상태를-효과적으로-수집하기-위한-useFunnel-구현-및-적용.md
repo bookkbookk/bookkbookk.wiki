@@ -35,6 +35,7 @@
 - step이 변경되었을 때 이에 맞는 Step 컴포넌트를 렌더링하기 위해 useMemo의 dependencies에 `step` 추가
 
 ## 문제 해결
+
 - 더 높은 수준의 추상화를 통해 재사용성 향상
   - [🔗 useFunnel hook code](https://github.com/bookkbookk/bookkbookk/blob/main/fe/src/hooks/useFunnel/useFunnel.tsx)
   - [🔗 Funnel, Step 컴포넌트 code](https://github.com/bookkbookk/bookkbookk/blob/main/fe/src/hooks/useFunnel/Funnel.tsx)
