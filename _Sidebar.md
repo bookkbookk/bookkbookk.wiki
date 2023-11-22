@@ -15,7 +15,7 @@
 - [Google OAuth 회원가입/로그인 기능](https://github.com/bookkbookk/bookkbookk/wiki/Google-OAuth-%ED%9A%8C%EC%9B%90%EA%B0%80%EC%9E%85-%EB%A1%9C%EA%B7%B8%EC%9D%B8-%EA%B8%B0%EB%8A%A5)
 - [페이지 진입 시 유저의 권한과 상태 검증 로직](https://github.com/bookkbookk/bookkbookk/wiki/%ED%8E%98%EC%9D%B4%EC%A7%80-%EC%A7%84%EC%9E%85-%EC%8B%9C-%EC%9C%A0%EC%A0%80%EC%9D%98-%EA%B6%8C%ED%95%9C-%EA%B2%80%EC%A6%9D%EA%B3%BC-%EC%83%81%ED%83%9C-%EC%B4%88%EA%B8%B0%ED%99%94)
 - [보안 강화를 위한 토큰 관리 방식 개선](https://github.com/bookkbookk/bookkbookk/wiki/%EB%B3%B4%EC%95%88-%EA%B0%95%ED%99%94%EB%A5%BC-%EC%9C%84%ED%95%9C-%ED%86%A0%ED%81%B0-%EA%B4%80%EB%A6%AC-%EB%B0%A9%EC%8B%9D-%EA%B0%9C%EC%84%A0)
-- [책의 챕터와 챕터 내부 토픽의 상태 관리 방식 개선하기]()
+- [책의 챕터와 챕터 내부 토픽의 상태 관리 방식 개선하기](https://github.com/bookkbookk/bookkbookk/wiki/%EC%83%88%EB%A1%9C%EC%9A%B4-%EC%B1%95%ED%84%B0%EC%99%80-%EC%B1%95%ED%84%B0-%EB%82%B4%EB%B6%80-%ED%86%A0%ED%94%BD-%EC%83%9D%EC%84%B1-%EC%8B%9C-%EC%83%81%ED%83%9C-%EA%B4%80%EB%A6%AC-%EB%B0%A9%EC%8B%9D-%EA%B0%9C%EC%84%A0)
 - [비즈니스 로직과 분리하여 관심사에 따라 Custom Hook 구현하기]()
 - [Suspense와 ErrorBoundary를 적용하여 선언적으로 에러 처리하기]()
 
