@@ -9,13 +9,12 @@
 - 아티클 내용을 기반으로 현재 프로젝트에 적합하게 custom hook을 직접 구현하여 프로젝트 전반에 적용
 
 ## 핵심 내용
-### 1. 커스텀 훅 useFunnel
+### 1. 커스텀 훅 useFunnel [🔗 code](https://github.com/bookkbookk/bookkbookk/blob/main/fe/src/hooks/useFunnel/useFunnel.tsx)
 - useFunnel은 퍼널의 단계를 관리하고, 각 단계의 상태를 업데이트할 수 있는 훅
 - 초기 단계를 설정할 수 있으며, 현재 활성화된 단계의 인덱스와 해당 단계를 변경할 수 있는 함수를 반환
 - useMemo를 사용하여 성능 최적화를 위해 FunnelComponent를 메모이제이션
 
-### 2. 퍼널 컴포넌트 구현 (Funnel 및 Step)
-
+### 2. 퍼널 컴포넌트 구현 (Funnel 및 Step) [🔗 code](https://github.com/bookkbookk/bookkbookk/blob/main/fe/src/hooks/useFunnel/Funnel.tsx)
 - Funnel 컴포넌트
   - 주어진 단계에 해당하는 컴포넌트를 렌더링하며, 현재 활성화된 단계만을 표시
   - Funnel 컴포넌트는 주어진 단계에 해당하는 컴포넌트를 찾아 렌더링하고, 만약 해당 단계가 없으면 에러 발생
@@ -37,9 +36,6 @@
 ## 문제 해결
 
 - 더 높은 수준의 추상화를 통해 재사용성 향상
-  - [🔗 useFunnel hook code](https://github.com/bookkbookk/bookkbookk/blob/main/fe/src/hooks/useFunnel/useFunnel.tsx)
-  - [🔗 Funnel, Step 컴포넌트 code](https://github.com/bookkbookk/bookkbookk/blob/main/fe/src/hooks/useFunnel/Funnel.tsx)
-
 - '상태를 수집하는 단계 구성'이라는 관심사에 따라 응집도를 향상시켜 코드의 가독성 향상
   
 <details>
