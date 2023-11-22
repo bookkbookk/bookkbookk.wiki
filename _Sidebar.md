@@ -17,15 +17,15 @@
 
 # BackEnd
 
-# 그라운드 룰
-- [그라운드 룰](https://github.com/bookkbookk/bookkbookk/wiki/%EA%B7%B8%EB%9D%BC%EC%9A%B4%EB%93%9C-%EB%A3%B0)
-- [주차별 마일스톤](https://github.com/bookkbookk/bookkbookk/milestones)
-- [데일리 스크럼](https://bookbookk.notion.site/4740aa36f766497283ce8979348e29c7)
-- [Team Notion](https://www.notion.so/bookbookk/b4e49da07369408db11ebe0ed2a7a54c)
-
 # API DOCS
 - [포스트맨 API 명세서](https://documenter.getpostman.com/view/30520569/2s9YXk3gF9)
 - [API 회의](https://bookbookk.notion.site/d5bcc9759e2c420d8405cabd0e7f17c7?v=5206447c9b7a41f586f31db251e1d856)
 
 # Database
 - [ERD]()
+
+# 그라운드 룰
+- [그라운드 룰](https://github.com/bookkbookk/bookkbookk/wiki/%EA%B7%B8%EB%9D%BC%EC%9A%B4%EB%93%9C-%EB%A3%B0)
+- [주차별 마일스톤](https://github.com/bookkbookk/bookkbookk/milestones)
+- [데일리 스크럼](https://bookbookk.notion.site/4740aa36f766497283ce8979348e29c7)
+- [Team Notion](https://www.notion.so/bookbookk/b4e49da07369408db11ebe0ed2a7a54c)
