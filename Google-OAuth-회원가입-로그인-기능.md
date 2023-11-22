@@ -1,5 +1,5 @@
 ## 동작 흐름
-![image](https://github.com/bookkbookk/bookkbookk/assets/111998760/5e995517-5971-4414-8a16-fa5a4292d88f)
+![image](https://github.com/bookkbookk/bookkbookk/assets/111998760/b7b7cec2-9a87-42f5-95a5-18f906fbf1cd)
 
 ## 구현 과정
 - 유저에게 별도로 회원 정보를 입력받지 않고 바로 백엔드 API 서버에서 OAuth Service Provider의 Resource Server로부터 회원 정보를 받아 회원가입 잔행
