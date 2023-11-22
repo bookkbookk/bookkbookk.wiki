@@ -1,6 +1,6 @@
 # Home
-- [프로젝트 소개](https://github.com/bookkbookk/bookkbookk/wiki)
-- [기획 배경 및 의도]()
+- [북크북크 서비스 소개](https://github.com/bookkbookk/bookkbookk/wiki)
+- [기획 배경 및 의도](https://github.com/bookkbookk/bookkbookk/wiki/%EB%B6%81%ED%81%AC%EB%B6%81%ED%81%AC-%EA%B8%B0%ED%9A%8D-%EB%B0%B0%EA%B2%BD-%EB%B0%8F-%EC%9D%98%EB%8F%84)
 - [기획/디자인 Figma](https://github.com/bookkbookk/bookkbookk/wiki/%EA%B8%B0%ED%9A%8D-%EB%B0%8F-%EB%94%94%EC%9E%90%EC%9D%B8)
 
 # 그라운드 룰
