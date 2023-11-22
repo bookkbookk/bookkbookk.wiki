@@ -8,7 +8,6 @@
 
 <details>
 <summary>📌 개선 코드</summary>
-
 </details>
 
 ## 문제 해결
