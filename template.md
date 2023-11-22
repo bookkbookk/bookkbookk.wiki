@@ -6,6 +6,11 @@
 
 ### 핵심 트러블 슈팅
 
+<details>
+<summary>📌 개선 코드</summary>
+
+</details>
+
 ## 문제 해결
 
 ## 참고 링크
