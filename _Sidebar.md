@@ -3,12 +3,6 @@
 - [기획 배경 및 의도](https://github.com/bookkbookk/bookkbookk/wiki/%EB%B6%81%ED%81%AC%EB%B6%81%ED%81%AC-%EA%B8%B0%ED%9A%8D-%EB%B0%B0%EA%B2%BD-%EB%B0%8F-%EC%9D%98%EB%8F%84)
 - [기획/디자인 Figma](https://github.com/bookkbookk/bookkbookk/wiki/%EA%B8%B0%ED%9A%8D-%EB%B0%8F-%EB%94%94%EC%9E%90%EC%9D%B8)
 
-# 그라운드 룰
-- [그라운드 룰](https://github.com/bookkbookk/bookkbookk/wiki/%EA%B7%B8%EB%9D%BC%EC%9A%B4%EB%93%9C-%EB%A3%B0)
-- [주차별 마일스톤](https://github.com/bookkbookk/bookkbookk/milestones)
-- [데일리 스크럼](https://bookbookk.notion.site/4740aa36f766497283ce8979348e29c7)
-- [Team Notion](https://www.notion.so/bookbookk/b4e49da07369408db11ebe0ed2a7a54c)
-
 # FrontEnd
 - [기술 스택 및 선정 이유](https://github.com/bookkbookk/bookkbookk/wiki/%5BFE%5D-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D-%EB%B0%8F-%EC%84%A0%EC%A0%95-%EC%9D%B4%EC%9C%A0)
 
@@ -22,6 +16,12 @@
 - [Suspense와 ErrorBoundary를 적용한 비동기 로직 개선 및 선언적인 에러 처리](https://github.com/bookkbookk/bookkbookk/wiki/Suspense%EC%99%80-ErrorBoundary%EB%A5%BC-%EC%A0%81%EC%9A%A9%ED%95%9C-%EB%B9%84%EB%8F%99%EA%B8%B0-%EB%A1%9C%EC%A7%81-%EA%B0%9C%EC%84%A0-%EB%B0%8F-%EC%84%A0%EC%96%B8%EC%A0%81%EC%9D%B8-%EC%97%90%EB%9F%AC-%EC%B2%98%EB%A6%AC)
 
 # BackEnd
+
+# 그라운드 룰
+- [그라운드 룰](https://github.com/bookkbookk/bookkbookk/wiki/%EA%B7%B8%EB%9D%BC%EC%9A%B4%EB%93%9C-%EB%A3%B0)
+- [주차별 마일스톤](https://github.com/bookkbookk/bookkbookk/milestones)
+- [데일리 스크럼](https://bookbookk.notion.site/4740aa36f766497283ce8979348e29c7)
+- [Team Notion](https://www.notion.so/bookbookk/b4e49da07369408db11ebe0ed2a7a54c)
 
 # API DOCS
 - [포스트맨 API 명세서](https://documenter.getpostman.com/view/30520569/2s9YXk3gF9)
