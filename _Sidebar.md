@@ -20,8 +20,6 @@
 - [Suspense와 ErrorBoundary를 적용한 비동기 로직 개선 및 선언적인 에러 처리](https://github.com/bookkbookk/bookkbookk/wiki/Suspense%EC%99%80-ErrorBoundary%EB%A5%BC-%EC%A0%81%EC%9A%A9%ED%95%9C-%EB%B9%84%EB%8F%99%EA%B8%B0-%EB%A1%9C%EC%A7%81-%EA%B0%9C%EC%84%A0-%EB%B0%8F-%EC%84%A0%EC%96%B8%EC%A0%81%EC%9D%B8-%EC%97%90%EB%9F%AC-%EC%B2%98%EB%A6%AC)
 
 # BackEnd
-### 기술 회고
-- 진행중
 
 # 기획/디자인
 - [기획 배경 및 의도]()
