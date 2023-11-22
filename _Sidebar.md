@@ -1,3 +1,6 @@
+# Home
+- [프로젝트 소개](https://github.com/bookkbookk/bookkbookk/wiki)
+
 # 그라운드 룰
 - [Team Notion](https://www.notion.so/bookbookk/b4e49da07369408db11ebe0ed2a7a54c)
 - [그라운드 룰](https://github.com/bookkbookk/bookkbookk/wiki/%EA%B7%B8%EB%9D%BC%EC%9A%B4%EB%93%9C-%EB%A3%B0)
