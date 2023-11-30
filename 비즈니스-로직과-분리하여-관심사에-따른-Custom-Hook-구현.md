@@ -1,5 +1,5 @@
 ## useIntersectionObserver
-- [🔗 Code Link]()
+- [🔗 Code Link](https://github.com/bookkbookk/bookkbookk/blob/main/fe/src/hooks/useIntersectionObserver.ts)
 
 ### 핵심 설명
 - 
