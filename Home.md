@@ -1,4 +1,6 @@
 # 📖 북크북크 ‐ 함께 읽고, 나누고, 기록해요!
+![Screen Recording 2023-12-06 at 20 50 14](https://github.com/bookkbookk/bookkbookk/assets/111998760/b6694fc1-6e45-43cd-b8ff-557b14b23968)
+
 ## 1. 프로젝트 소개
 - 북크북크는 독서모임을 위한 웹 서비스입니다. 독서모임 멤버들이 함께 책을 읽고 기록할 수 있도록 북클럽 만들기, 독서 기록, 독서모임 관리를 한번에 할 수 있어요.
 - 배포: https://bookkbookk.site
