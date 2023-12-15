@@ -2,7 +2,7 @@
 ![image](https://github.com/bookkbookk/bookkbookk/assets/111998760/ead4d675-6e61-4955-9077-b7524ced7e03)
 
 ## 구현 과정
-- 유저에게 별도로 회원 정보를 입력받지 않고 바로 백엔드 API 서버에서 OAuth Service Provider의 Resource Server로부터 회원 정보를 받아 회원가입 잔행
+- 유저에게 별도로 회원 정보를 입력받지 않고 바로 백엔드 API 서버에서 OAuth Service Provider의 Resource Server로부터 회원 정보를 받아 회원가입 진행
   - DB에 전달 받은 유저 정보를 저장
 
 ## 핵심 내용 [🔗 Code Link](https://github.com/bookkbookk/bookkbookk/blob/main/fe/src/pages/Auth.tsx)
