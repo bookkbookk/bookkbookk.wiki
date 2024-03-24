@@ -54,7 +54,7 @@ JwtFilter에서도 같은 형식의 Response Body를 보내줍니다. 그렇기�
 
 <img width="800" src="https://github.com/bookkbookk/bookkbookk/assets/115922748/5085b4c8-57f2-4a00-940e-84846cac20bd">
 
-위의 이미지는 `HttpServletResponse` 클래스의 `sendError()` 메서드의 Javadoc입니다. 여기서 자세히 볼 특징은 다음과 같습니다.
+위의 이미지는 `HttpServletResponse` 클래스의 `sendError()` 메서드의 Javadoc입니다. 여기서 자세히 볼 특징은 제가 번역 해보았습니다.
 
 > 이 메소드는 `Content-Type`으로 'applicatoion/json'이 아니라 'text/html'을 지정합니다. <br/>
 > `msg` 파라미터는 Response Body에 추가될 메세지가 아니라 예외 처리를 위해 만들어진 html 주소입니다. 
