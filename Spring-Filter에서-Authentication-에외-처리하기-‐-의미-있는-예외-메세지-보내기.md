@@ -48,6 +48,25 @@ JwtFilter에서도 같은 형식의 Response Body를 보내줍니다. 그렇기�
 
 ## 문제를 해결한 과정을 설명해 주세요
 
+### 왜 `sendError()` 메서드가 의도한대로 동작하지 않을까? `HttpServletReesponse` 클래스에서 해결할 수는 있을까?
+
+먼저, 저는 `HttpServletResponse.sendError()` 메서드가 msg 파라미터를 사용하지 못하는지 궁금했습니다. 그리고 가능한 HttpServletResponse의 메서드를 사용하여 예외를 처리하는 방향으로 문제를 해결하려고 했습니다. 이미 구현된 기능을 쓰는 것이 기능을 만드는 것보다 효율적이니까요.
+
+<img width="800" src="https://github.com/bookkbookk/bookkbookk/assets/115922748/5085b4c8-57f2-4a00-940e-84846cac20bd">
+
+위의 이미지는 `HttpServletResponse` 클래스의 `sendError()` 메서드의 Javadoc입니다. 여기서 자세히 볼 특징은 다음과 같습니다.
+
+> 이 메소드는 `Content-Type`으로 'applicatoion/json'이 아니라 'text/html'을 지정합니다. <br/>
+> `msg` 파라미터는 Response Body에 추가될 메세지가 아니라 예외 처리를 위해 만들어진 html 주소입니다. 
+
+그렇기 때문에 `sendError()` 메서드는 제가 의도한 방향으로 작동하지 않았습니다. 그리고 `HttpServletResponse` 클래스를 보니 제가 원하는 방식(msg를 body에 추가하는 방식)으로 에러를 다루는 메서드는 없었습니다.
+
+결국 저는 메서드를 만들어야 했습니다.
+
+<br/>
+
+### 예외 다루는 메서드를 어떻게 만들까?
+
 저는 이 문제를 **에러 메세지의 획일화**로 해결했습니다.
 
 스프링 내부에서 발생하는 예외들은 ApiException 클래스를 상속받아서 만듭니다. 그리고 이 ApiException은 ApiExceptionHandler라는, RestControllerAdvice 클래스에서 처리합니다. 그리고 처리했을 때 메세지는 아래와 같이 보냅니다.
