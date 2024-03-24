@@ -66,7 +66,7 @@ JwtFilter에서도 이 형식으로 메세지를 보낸다면 예외를 성공�
 
   <img width="800" src="https://github.com/bookkbookk/bookkbookk/assets/115922748/3eab2ea5-2d33-45e5-9224-8356ad8e14c4">
 
-- writeErrorResponse
+- writeErrorResponse 메소드
   
   <img width="800" src="https://github.com/bookkbookk/bookkbookk/assets/115922748/41d890f9-5470-413b-baad-ac7c860f1dad">
 
