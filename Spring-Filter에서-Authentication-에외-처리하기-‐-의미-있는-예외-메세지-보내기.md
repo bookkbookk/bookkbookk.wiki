@@ -31,7 +31,7 @@
 
 <img width="800" src="https://github.com/bookkbookk/bookkbookk/assets/115922748/cab0c6a8-58c5-4286-bf54-863bc9ba9e64">
 
-보시면 `Unauthorized` 에외를 발생하는 부분이 2곳입니다. 지금 Error Response에 있는 정보만으로는 어느 부분에서 예외가 발생했는지 알 수 없습니다. 만약 인증 작업에서 예상치 못한 `Unauthorized` 응답이 발생하면 코드의 어느 부분에서 처리 됐는지 알기 힘듭니다.
+보시면 `Unauthorized` 에외를 발생하는 부분이 2곳입니다. 지금 Error Response에서는 msg 파라미터가 입력되지 않기에 어느 부분에서 예외가 발생했는지 알 수 없습니다. 만약 인증 작업에서 예상치 못한 `Unauthorized` 응답을 본다면 코드의 어느 부분에서 처리 됐는지 알기 힘듭니다.
 
 <br/>
 
