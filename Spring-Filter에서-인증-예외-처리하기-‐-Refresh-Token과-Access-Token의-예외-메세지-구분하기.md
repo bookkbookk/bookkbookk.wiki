@@ -103,7 +103,7 @@ Refresh Token의 검증 로직은 Access Token의 검증 로직과 똑같습니�
 ```json
 {
     "status": "UNAUTHORIZED",
-    `"message": "Access Token의 형식이 잘못되었습니다."`
+    *"message": "Access Token의 형식이 잘못되었습니다."
 }
 ```
 
@@ -112,14 +112,39 @@ Refresh Token의 검증 로직은 Access Token의 검증 로직과 똑같습니�
 ```json
 {
     "status": "UNAUTHORIZED",
-    `"message": "Refresh Token의 형식이 잘못되었습니다."`
+    *"message": "Refresh Token의 형식이 잘못되었습니다."
 }
 ```
 
 이렇게 Response Body를 만들어 보낸다면, 구별을 할 수 있습니다. `message` 필드의 값으로 가능합니다. 
 
-다만, 프론트의 입장에서는 `message` 필드를 파싱해야 합니다.
+다만, 프론트의 입장에서는 `message` 필드를 파싱해야 하는 번거로움이 있습니다.
 
 
+### 2. Access Token과 Refresh Token 경우를 구분하지 않고 같은 예외를 날리지만, 두 경우를 구분하는 필드를 추가한다.
 
-## 결과를 알려주세요
+이 방법은 예외 클래스에 새로운 필드를 넣고 그 필드를 예외 메세지에 포함해서 예외 종류를 구별하는 겁니다. 
+
+예를 들어 위의 코드에서 `jwtProvider.validateToken()`메서드에서 `MalformedJwtException`이 발생했을 때, 같은 예외가 발생하지만 예외 메세지는 구별이 가능합니다.
+
+- Access Token의 경우(Http Status: 401)
+
+```json
+{
+    *"code": 4011,
+    "status": "UNAUTHORIZED",
+    "message": "잘못된 형식의 토큰입니다."
+}
+```
+
+- Refresh Token의 경우(Http Status: 401)
+
+```json
+{
+    *"code": 4012,
+    "status": "UNAUTHORIZED",
+    "message": "잘못된 형식의 토큰입니다."
+}
+```
+
+이렇게 `code`라는 필드를 추가하고 각 상황에 맞는 code를 넣어주면 원활한 소통이 가능합니다.(물론 `code`에 대해서는 협의를 해야합니다.)
