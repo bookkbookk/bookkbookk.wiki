@@ -1,0 +1,125 @@
+## 어떤 문제가 있었나요?
+Refresh Token을 JwtFilter에서 인증 검증을 하면서 Access Token을 검증할 때와 Refresh Token을 검증 할 떄 동일한 예외를 발생시키게 되었습니다.
+
+``` java
+// Whitelist 체크
+if (checkGetWhiteList(httpServletRequest) || checkLoginWhiteListLogin(httpServletRequest)) {
+    chain.doFilter(request, response);
+    return;
+}
+
+// Authorization Header에 있는 Access Token 추출
+String authorization = httpServletRequest.getHeader("Authorization");
+if (authorization == null) {
+    writeErrorResponse(new NoAuthorizationHeaderException(), httpServletResponse);
+    return;
+}
+if (!authorization.startsWith("Bearer ")) {
+    writeErrorResponse(new BearerPrefixNotIncludedException(), httpServletResponse);
+    return;
+}
+
+// 추출한 Access Token을 검증
+String token = authorization.substring("Bearer ".length());
+try {
+    jwtProvider.validateToken(token);
+} catch (IllegalArgumentException e) {
+    writeErrorResponse(new TokenNotIncludedException(), httpServletResponse);
+    return;
+} catch (MalformedJwtException | SecurityException e) {
+    writeErrorResponse(new MalformedTokenException(), httpServletResponse);
+    return;
+} catch (ExpiredJwtException e) {
+    writeErrorResponse(new TokenExpiredException(), httpServletResponse);
+    return;
+}
+```
+
+위의 코드는 Access Token을 JwtFilter에서 검증하는 코드입니다. Access Token을 JWT(Json Web Token)로 주고 받기 때문에 `Authorization` 헤더에 토큰이 있는지 확인하고, 토큰을 디코딩하면서 위조됐는지, 만료됐는지 확인합니다.
+
+그리고 Refresh Token도 JWT로 구현했기 때문에 Refresh Token 또한 검증이 필요합니다. 그리고 저는 이 책임을 JwtFilter에 맡기려 했습니다. JWT 관련 기능을 한 곳에 모아 놓는 것이 코드 유지보수에 좋다는 것이 이유입니다. 
+
+이 때 Refresh Token을 `jwtProvider.validateToken()` 메서드를 사용하여 검증하려고 하기 떄문에 Access Token과 같은 예외가 발생합니다.
+
+
+## 왜 문제라고 생각했나요?
+
+위 상황이 문제인 이유는 **예외 메세지를 보고 예외가 일어난 이유를 확정할 수 없기 떄문**입니다.
+
+Refresh Token을 검증하는 코드를 짠다면 아마 아래와 같이 짤 것 입니다.
+```java
+Cookie[] cookies = httpServletRequest.getCookies();
+String refreshToken = null;
+
+// Http Request의 Cookie에서 Refresh Token 추출
+if (cookies == null) {
+    writeErrorResponse(new TokenNotIncludedException(), httpServletResponse);
+    return;
+}
+for (Cookie cookie : cookies) {
+    if (cookie.getName().equals("refreshToken")) {
+        refreshToken = cookie.getValue();
+    }
+}
+
+// 추출한 Refresh Token 검증
+try {
+    jwtProvider.validateToken(refreshToken);
+} catch (IllegalArgumentException e) {
+    writeErrorResponse(new TokenNotIncludedException(), httpServletResponse);
+    return;
+} catch (MalformedJwtException | SecurityException e) {
+    writeErrorResponse(new MalformedTokenException(), httpServletResponse);
+    return;
+} catch (ExpiredJwtException e) {
+    writeErrorResponse(new TokenExpiredException(), httpServletResponse);
+    return;
+}
+```
+Refresh Token의 검증 로직은 Access Token의 검증 로직과 똑같습니다. 예외 종류도 같습니다. 
+
+그래서 Refresh Token을 검증하다 발생한 `MalformedJwtException`과 Access Token을 검증하다 발생한 `MalformedJwtException`은 같은 예외 메세지를 보냅니다. 
+
+**예외 메세지를 받는 프론트 입장에서는 예외 메세지를 보고 Access Token 문제인지, Refresh Token 문제인지 구별할 수 없기애,** 저희는 이 문제를 고치려 했습니다.
+ 
+## 문제를 해결한 과정을 설명해 주세요.
+
+저는 이 문제를 풀기 위해 3가지 방법을 생각해 보았습니다.
+
+1. Access Token과 Refresh Token 경우를 구분하여 서로 다른 예외를 발생시킨다.
+2. Access Token과 Refresh Token 경우를 구분하지 않고 같은 예외를 날리지만, 두 경우를 구분하는 필드를 추가한다.
+3. Refresh Token을 JWT가 아닌 다른 String으로 교체한다.
+
+### 1. Access Token과 Refresh Token 경우를 구분하여 서로 다른 예외를 발생시킨다.
+
+경우를 구분하여 다른 예외를 던지는 것은 그리 효과적인 방법은 아니라고 생각합니다.
+
+예를 들어 위의 코드에서 `jwtProvider.validateToken()`메서드에서 `MalformedJwtException`이 발생했을 때, Access Token의 경우는 `MalformedAccessTokenException', Refresh Token의 경우 `MalformedRefreshTokenException'을 매개 변수로 해서 `writeErrorResponse()` 메서드가 실행된다고 가정해봅시다.
+
+그렇다면 두 경우의 예외 메세지는 아래와 같이 구분될 것 같습니다.
+
+- Access Token의 경우(Http Status: 401)
+
+```json
+{
+    "status": "UNAUTHORIZED",
+    `"message": "Access Token의 형식이 잘못되었습니다."`
+}
+```
+
+- Refresh Token의 경우(Http Status: 401)
+
+```json
+{
+    "status": "UNAUTHORIZED",
+    `"message": "Refresh Token의 형식이 잘못되었습니다."`
+}
+```
+
+이렇게 Response Body를 만들어 보낸다면, 구별을 할 수 있습니다. `message` 필드의 값으로 가능합니다. 
+
+다만, 프론트의 입장에서는 `message` 필드를 파싱해야 합니다.
+
+
+
+## 결과를 알려주세요
