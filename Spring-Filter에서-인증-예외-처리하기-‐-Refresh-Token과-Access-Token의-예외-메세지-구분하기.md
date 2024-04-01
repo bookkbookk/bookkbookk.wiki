@@ -148,3 +148,7 @@ Refresh Token의 검증 로직은 Access Token의 검증 로직과 똑같습니�
 ```
 
 이렇게 `code`라는 필드를 추가하고 각 상황에 맞는 code를 넣어주면 원활한 소통이 가능합니다.(물론 `code`에 대해서는 협의를 해야합니다.)
+
+3. Refresh Token을 JWT가 아닌 다른 String으로 교체한다.
+
+만약 
