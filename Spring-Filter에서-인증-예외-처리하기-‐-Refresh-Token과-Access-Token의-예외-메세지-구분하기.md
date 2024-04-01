@@ -151,4 +151,19 @@ Refresh Token의 검증 로직은 Access Token의 검증 로직과 똑같습니�
 
 3. Refresh Token을 JWT가 아닌 다른 String으로 교체한다.
 
-만약 
+저는 Refresh Token을 JWT가 아닌 다른 String으로 변경한다면, UUID로 구현하려고 했습니다. 유일성을 보장하기 위함입니다.
+
+이렇게 UUID로 Refresh Token을 만들고 이를 DB에 저장한다면 JwtFilter에서 검증할 대상이 없습니다.
+
+따라서 JwtFilter에서 Refresh Token 검증 로직을 가질 이유가 없습니다.
+
+하지만 이렇게 구현 방식을 변경하면 DB에 많은 부담이 갑니다.
+
+JwtFilter에서 Refresh Token을 검증하지 않는다면, DB에 Refresh Token이 있는지 조회하는 방식으로 검증을 하게 됩니다.
+
+만약, 어떤 사람이 악의를 품고 변조된 Refresh Token을 Http Request에 담아서 여러번 요청을 보내면 이 요청들은 곧장 DB의 부하로 이어집니다.
+
+
+### 그래서 어떤 방법을 선택했나요?
+
+저는 장단점을 고려해서 2번 방법을 선택했습니다. 3번 방법을 택하면 DBdp a
