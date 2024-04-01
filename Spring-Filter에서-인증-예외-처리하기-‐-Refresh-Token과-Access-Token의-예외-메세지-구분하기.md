@@ -172,3 +172,101 @@ JwtFilter에서 Refresh Token을 검증하지 않는다면, DB에 Refresh Token�
 
 
 ## 결과를 보여주세요
+
+- `JwtFilter.validateAccessToken()` 메서드
+
+```java
+private boolean validateAccessToken(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse)
+        throws IOException {
+    String authorization = httpServletRequest.getHeader(HttpHeaders.AUTHORIZATION);
+
+    if (authorization == null) {
+        writeErrorResponse(new NoAuthorizationHeaderException(), httpServletResponse);
+        return false;
+    }
+    if (!authorization.startsWith(BEARER_PREFIX)) {
+        writeErrorResponse(new BearerPrefixNotIncludedException(), httpServletResponse);
+        return false;
+    }
+
+    String accessToken = authorization.substring(BEARER_PREFIX.length());
+    if (redisService.isAccessTokenPresent(accessToken)) {
+        writeErrorResponse(new AccessTokenIsInBlackListException(), httpServletResponse);
+        return false;
+    }
+
+    try {
+        jwtProvider.validateToken(accessToken);
+    } catch (IllegalArgumentException e) {
+        writeErrorResponse(new TokenNotIncludedException(TokenError.ACCESS_TOKEN), httpServletResponse);
+        return false;
+    } catch (MalformedJwtException | SecurityException e) {
+        writeErrorResponse(new MalformedTokenException(TokenError.ACCESS_TOKEN), httpServletResponse);
+        return false;
+    } catch (ExpiredJwtException e) {
+        writeErrorResponse(new TokenExpiredException(TokenError.ACCESS_TOKEN), httpServletResponse);
+        return false;
+    }
+    return true;
+}
+```
+
+- `JwtFilter.validateRefreshToken()` 메서드
+```java
+private boolean validateRefreshToken(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse) throws IOException {
+    Cookie[] cookies = httpServletRequest.getCookies();
+    String refreshToken = null;
+
+    if (cookies == null) {
+        writeErrorResponse(new TokenNotIncludedException(TokenError.REFRESH_TOKEN), httpServletResponse);
+        return false;
+    }
+    for (Cookie cookie : cookies) {
+        if (cookie.getName().equals("refreshToken")) {
+            refreshToken = cookie.getValue();
+        }
+    }
+
+    try {
+        jwtProvider.validateToken(refreshToken);
+    } catch (IllegalArgumentException e) {
+        writeErrorResponse(new TokenNotIncludedException(TokenError.REFRESH_TOKEN), httpServletResponse);
+        return false;
+    } catch (MalformedJwtException | SecurityException e) {
+        writeErrorResponse(new MalformedTokenException(TokenError.REFRESH_TOKEN), httpServletResponse);
+        return false;
+    } catch (ExpiredJwtException e) {
+        writeErrorResponse(new TokenExpiredException(TokenError.REFRESH_TOKEN), httpServletResponse);
+        return false;
+    }
+    return true;
+}
+```
+
+- `TokenError` enum
+```java
+public enum TokenError {
+    
+    ACCESS_TOKEN(4011), REFRESH_TOKEN(4012);
+
+    private final int code;
+
+    TokenError(int code) {
+        this.code = code;
+    }
+
+    public int getCode() {
+        return this.code;
+    }
+}
+```
+
+- Access Token의 검증 오류 시 Http Response Body(Http Status: 401)
+
+<img width=300 src="https://github.com/bookkbookk/bookkbookk/assets/115922748/b0f67ba5-6370-4d90-a9ff-c2d7d2e75ca9">
+
+- Refresh Token의 검증 오류시 Http Response Body(Http Status: 401)
+
+<img width=300 src="https://github.com/bookkbookk/bookkbookk/assets/115922748/88b5f793-9ae3-4c48-a7c4-006248dd826a">
+
+
